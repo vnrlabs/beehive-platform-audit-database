@@ -4,7 +4,7 @@ Install `vnrlabs/platform-audit-database` in a Laravel 13 host on PHP 8.5. Compo
 
 The `platform-audit-database.connection` setting defaults to null, which selects Laravel's default database connection. To select another connection, set the option to its name from `config/database.php`. An explicitly configured invalid or unavailable connection fails visibly. The selected connection is shared by audit migrations, writes and inspection. For atomic business and audit writes, use the same Laravel connection and transaction for both.
 
-From the package directory, run `composer validate --strict --no-check-lock` and `composer test`. The test command installs the package and Platform Contracts in an isolated Laravel host.
+From the package directory, run `composer validate --strict --no-check-lock` and `composer --working-dir=tests/ci test`. The test command installs the package and Platform Contracts in an isolated Laravel host.
 
 ## Migrate storage
 
@@ -51,4 +51,8 @@ $page = app(AuditQueryService::class)->paginate(
 
 A matching task entry can show actor `user:7`, subject `task:42`, request `REQ-1`, and the approved status change from `open` to `completed`. An unknown correlation returns an empty page. A denied lookup raises Laravel's authorization exception before querying audit storage.
 
-The clean host suite runs on SQLite, MySQL 8.4 and PostgreSQL 17. For a dedicated test database with schema creation privileges, set `AUDIT_TEST_DRIVER` to `mysql` or `pgsql` and provide `AUDIT_TEST_HOST`, `AUDIT_TEST_DATABASE`, `AUDIT_TEST_USER` and `AUDIT_TEST_PASSWORD` before running `composer test`.
+The clean host suite runs on SQLite, MySQL 8.4 and PostgreSQL 17. For a dedicated test database with schema creation privileges, set `AUDIT_TEST_DRIVER` to `mysql` or `pgsql` and provide `AUDIT_TEST_HOST`, `AUDIT_TEST_DATABASE`, `AUDIT_TEST_USER` and `AUDIT_TEST_PASSWORD` before running `composer --working-dir=tests/ci test`.
+
+## Standalone CI
+
+Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
