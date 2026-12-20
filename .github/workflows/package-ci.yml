@@ -10,9 +10,8 @@ permissions:
 
 jobs:
   package:
-    uses: vnrlabs/beehive-workflows/.github/workflows/package-ci.yml@ff20dc12471b0a3b54e1b4ef6d80b04f05d4ee2e
+    uses: vnrlabs/beehive-workflows/.github/workflows/package-ci.yml@0d028c67c84a89bcd4c3b4b9a9b16bc5672c1852
     with:
-      working-directory: tests/ci
       runtime-matrix: '{"include":[{"php":"8.5"}]}'
       extensions: pdo_sqlite
 
@@ -57,5 +56,5 @@ jobs:
           AUDIT_TEST_HOST: 127.0.0.1
         run: |
           for driver in mysql pgsql; do
-            AUDIT_TEST_DRIVER="$driver" composer --working-dir=tests/ci test
+            AUDIT_TEST_DRIVER="$driver" composer test
           done
